@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "FileCR install-detection spoof (PoC)",
+  "version": "2.0.0",
+  "description": "Proof of concept: makes FileCR believe FileCR Assistant is installed, on both the Chrome/Edge (iframe) and Firefox (postMessage) detection paths. For security research on your own browser.",
+  "content_scripts": [
+    {
+      "matches": ["https://filecr.com/*", "https://*.filecr.com/*"],
+      "js": ["filecr.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://webcrx.io/*", "https://crxlauncher.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
