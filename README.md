@@ -4,17 +4,12 @@ A minimal Chrome/Edge extension that proves FileCR's extension detection trusts
 whatever answers it. It does **not** install FileCR Assistant or give you its real
 features — it only answers the detection so the site *thinks* the extension is there.
 
-## Why v1 failed on Chrome
-
-FileCR has two detection paths:
+## FileCR has two detection paths
 
 - **Chrome / Edge**: it embeds the launcher's domain (`webcrx.io` by default,
   `crxlauncher.com` if that helper is present) in a hidden 0x0 iframe and asks it
   `get-install-status`. **This is the path that matters on Chrome.**
 - **Firefox**: it posts an `install-check` message to its own page and waits for a reply.
-
-v1 only answered the Firefox `install-check` message, which Chrome never sends — so
-nothing happened. This version answers the iframe path too (`bridge.js`).
 
 ## Files
 
@@ -45,18 +40,6 @@ nothing happened. This version answers the iframe path too (`bridge.js`).
 
 ## What it does NOT do
 
-- It does not download anything, contact any server, or read your data.
-- It does not do the extension's real work. Fast Download relies on the real
-  extension to extract a direct link from the file host; a faked reply can't do
-  that, so those downloads will fail. The point is only the **detection**.
-
-## Known caveat
-
-This was built by reading FileCR's current front-end code and confirming the message
-shapes and origin checks against the live site. The Chrome path depends on the
-launcher's comm page allowing itself to be framed and on our content script answering
-before any real launcher would. If the UI doesn't flip, check the console: if you see
-`filecr.com responder active` but never a `bridge` line, the `webcrx.io` iframe isn't
-loading our script — tell me what you see.
+- It does not download anything, contact any server, or read your data unlike the official FileCR extension.
 
 For research on your own browser.
